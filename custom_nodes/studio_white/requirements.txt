@@ -1,1 +1,2 @@
-cupy-cuda12x==14.2.0
+# CuPy is installed by the pod provisioner after it detects the driver CUDA
+# version. Pinning a CUDA-specific wheel here breaks providers on other drivers.
