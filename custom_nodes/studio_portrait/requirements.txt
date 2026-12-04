@@ -1,0 +1,4 @@
+mediapipe==1.2.0
+psd-tools==1.26.0
+tifffile==2026.10.15
+opencv-contrib-python==5.0.0.93

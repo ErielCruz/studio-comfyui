@@ -1,0 +1,47 @@
+{
+  "faces_detected": 1,
+  "candidate_regions_healed": 15,
+  "large_regions_skipped": 0,
+  "editable_pixels": 537155,
+  "protected_pixels_changed": 0,
+  "whitening": false,
+  "reshaping": false,
+  "review_recommended": false,
+  "review_reasons": [],
+  "scope": "Facial skin only. Eyes, brows, lips, nose, hair, clothing and background are protected. Candidate blemishes can include permanent marks; masks remain editable.",
+  "mode": "quality",
+  "healing_strength": 0.5,
+  "tone_strength": 0.3,
+  "blemish_threshold": 0.7,
+  "analysis_device": "CPU / MediaPipe",
+  "retouch_device": "cuda:0",
+  "learned_models": "ModelScope skin-retouching-torch / pinned 1df799569f7bcfcd0c93cd9d44cc960a893ae380",
+  "dimensions": [
+    3840,
+    2560
+  ],
+  "colour_profile": "sRGB",
+  "tiff_bits": 16,
+  "psd_bits": 16,
+  "psd_layers": [
+    "Original — untouched reference",
+    "Blemish healing — masked raster",
+    "Skin tone — masked raster"
+  ],
+  "psd_max_channel_error": 1,
+  "psd_preview_max_channel_error": 1,
+  "tiff_roundtrip": true,
+  "psd_structural_roundtrip": true,
+  "photoshop_application_test": false,
+  "status": "PASS",
+  "tested_on": "User-provided portrait; personal source metadata omitted.",
+  "additional_checks": [
+    "Standalone Fast/Quality on two photographs",
+    "Full ComfyUI Fast/Quality on isolated server",
+    "Main-server Quality acceptance",
+    "No-face no-op",
+    "Zero-strength exact no-op",
+    "PSD/TIFF round trip",
+    "Export-path containment"
+  ]
+}

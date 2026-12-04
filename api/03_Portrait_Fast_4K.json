@@ -1,0 +1,45 @@
+{
+  "10": {
+    "class_type": "StudioPortraitLoad",
+    "inputs": {
+      "image": "starter-photo.png",
+      "long_edge": 3840
+    }
+  },
+  "20": {
+    "class_type": "StudioPortraitModelLoader",
+    "inputs": {}
+  },
+  "30": {
+    "class_type": "StudioPortraitRetouch",
+    "inputs": {
+      "reference": [
+        "10",
+        0
+      ],
+      "models": [
+        "20",
+        0
+      ],
+      "metadata": [
+        "10",
+        1
+      ],
+      "mode": "fast",
+      "healing_strength": 0.8,
+      "tone_strength": 0.43,
+      "blemish_threshold": 0.65,
+      "portrait_finish": true
+    }
+  },
+  "40": {
+    "class_type": "StudioPortraitExport",
+    "inputs": {
+      "result": [
+        "30",
+        0
+      ],
+      "filename_prefix": "PORTRAIT/fast"
+    }
+  }
+}

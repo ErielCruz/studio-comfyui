@@ -1,0 +1,5 @@
+# Release validation
+
+Three SAM3.1 coverage and soft-white cleanup candidates were tested on the original acceptance photos on an NVIDIA L4. Protected pixels matched their developed references, and the CUDA white-cleanup regression suite passed. The user preferred soft white and the refined border on IMG_2147. A stronger fold-cleanup test gave little visible improvement and was not selected. Visual checks remain important for all photos, especially hair, jewelry, contact shadows and mask boundaries.
+
+Run `python scripts/validate_repo.py`, `python tests/test_workflow_selection.py`, and `python scripts/smoke_test.py --workflow background` (or another selection) after installation. A background-only fresh installation and end-to-end graph run passed on the L4 pod. Adding both portrait modes to that installation passed model verification, live smoke checks, and end-to-end export checks. A separate portrait-only clean installation has not been tested. Automatic exposure was tested on the three acceptance photos; it is an estimate and should be reviewed.

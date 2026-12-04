@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "name": "Studio ComfyUI workflows",
+  "comfyui": {
+    "commit": "a9ba0f1a7e16a13d5a3d8d993951c642a6e2b010"
+  },
+  "custom_nodes": [
+    {
+      "name": "studio_preserve4k",
+      "path": "custom_nodes/studio_preserve4k",
+      "requirements": "custom_nodes/studio_preserve4k/requirements.txt"
+    },
+    {
+      "name": "studio_white",
+      "path": "custom_nodes/studio_white",
+      "requirements": "custom_nodes/studio_white/requirements.txt"
+    },
+    {
+      "name": "studio_portrait",
+      "path": "custom_nodes/studio_portrait",
+      "requirements": "custom_nodes/studio_portrait/requirements.txt"
+    }
+  ],
+  "models": [
+    {
+      "name": "sam3.1_multiplex_fp16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/sam3.1/resolve/7bb8374780a725b4353ed31f3a9395c9742b5621/checkpoints/sam3.1_multiplex_fp16.safetensors",
+      "target": "models/checkpoints",
+      "sha256": "9ba99c92703c2e8b4f47de2d34a539bb8e18923049e238b780d70dbe6368eb03"
+    },
+    {
+      "name": "birefnet.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/BiRefNet/resolve/884af709e9b795d89dafbf97f29c8d6a2386f5c6/background_removal/birefnet.safetensors",
+      "target": "models/background_removal",
+      "sha256": "9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154"
+    },
+    {
+      "name": "skin_blend.pt",
+      "url": "https://modelscope.cn/models/iic/cv_unet_skin_retouching_torch/resolve/1df799569f7bcfcd0c93cd9d44cc960a893ae380/pytorch_model.pt",
+      "target": "models/portrait",
+      "sha256": "760d0c0b95c4e0a692165677fe2b82dbdf8fbbd4a3780ca966599c627b082993"
+    },
+    {
+      "name": "skin_heal.pth",
+      "url": "https://modelscope.cn/models/iic/cv_unet_skin_retouching_torch/resolve/1df799569f7bcfcd0c93cd9d44cc960a893ae380/joint_20210926.pth",
+      "target": "models/portrait",
+      "sha256": "c9e1388b19d9334c90db08308c86de208f535920ee381ae8a9cb63484a78351a"
+    },
+    {
+      "name": "face_landmarker.task",
+      "url": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+      "target": "models/portrait",
+      "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+    },
+    {
+      "name": "skin_segmentation.tflite",
+      "url": "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/1/selfie_multiclass_256x256.tflite",
+      "target": "models/portrait",
+      "sha256": "c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "white-backdrop",
+      "name": "White Backdrop",
+      "editor": "workflows/01_Background_Fast_4K.json",
+      "api": "api/01_Background_Fast_4K.json",
+      "inputs": [
+        {
+          "id": "source_photo",
+          "label": "Source photo",
+          "node_id": "10",
+          "input": "image",
+          "type": "image",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "node_id": "50",
+          "role": "primary",
+          "label": "Cleaned image"
+        }
+      ],
+      "dependencies": {
+        "models": [
+          "sam3.1_multiplex_fp16.safetensors",
+          "birefnet.safetensors"
+        ],
+        "custom_nodes": [
+          "studio_white",
+          "studio_preserve4k"
+        ]
+      }
+    },
+    {
+      "id": "portrait-fast",
+      "name": "Portrait Fast",
+      "editor": "workflows/03_Portrait_Fast_4K.json",
+      "api": "api/03_Portrait_Fast_4K.json",
+      "inputs": [
+        {
+          "id": "source_photo",
+          "label": "Source photo",
+          "node_id": "10",
+          "input": "image",
+          "type": "image",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "node_id": "40",
+          "role": "primary",
+          "label": "Retouched portrait"
+        }
+      ],
+      "dependencies": {
+        "models": [
+          "skin_blend.pt",
+          "skin_heal.pth",
+          "face_landmarker.task",
+          "skin_segmentation.tflite"
+        ],
+        "custom_nodes": [
+          "studio_portrait"
+        ]
+      }
+    },
+    {
+      "id": "portrait-quality",
+      "name": "Portrait Quality",
+      "editor": "workflows/04_Portrait_Quality_4K.json",
+      "api": "api/04_Portrait_Quality_4K.json",
+      "inputs": [
+        {
+          "id": "source_photo",
+          "label": "Source photo",
+          "node_id": "10",
+          "input": "image",
+          "type": "image",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "node_id": "40",
+          "role": "primary",
+          "label": "Retouched portrait"
+        }
+      ],
+      "dependencies": {
+        "models": [
+          "skin_blend.pt",
+          "skin_heal.pth",
+          "face_landmarker.task",
+          "skin_segmentation.tflite"
+        ],
+        "custom_nodes": [
+          "studio_portrait"
+        ]
+      }
+    },
+    {
+      "id": "photo-preset-looks",
+      "name": "Photo Preset Looks",
+      "editor": "workflows/05_Photo_Preset_Looks.json",
+      "api": "api/05_Photo_Preset_Looks.json",
+      "inputs": [
+        {
+          "id": "source_photo",
+          "label": "Source photo",
+          "node_id": "10",
+          "input": "image",
+          "type": "image",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "node_id": "22",
+          "role": "primary",
+          "label": "Warm Film"
+        },
+        {
+          "node_id": "26",
+          "role": "cool_editorial",
+          "label": "Cool Editorial"
+        },
+        {
+          "node_id": "30",
+          "role": "soft_pastel",
+          "label": "Soft Pastel"
+        },
+        {
+          "node_id": "34",
+          "role": "deep_cinematic",
+          "label": "Deep Cinematic"
+        },
+        {
+          "node_id": "42",
+          "role": "classic_monochrome",
+          "label": "Classic Monochrome"
+        }
+      ],
+      "dependencies": {
+        "models": [
+          "face_landmarker.task",
+          "skin_segmentation.tflite"
+        ],
+        "custom_nodes": [
+          "studio_portrait",
+          "studio_white"
+        ]
+      }
+    }
+  ]
+}

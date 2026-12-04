@@ -1,0 +1,234 @@
+{
+  "10": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "starter-photo.png"
+    }
+  },
+  "11": {
+    "class_type": "Preserve4KReference",
+    "inputs": {
+      "image": [
+        "10",
+        0
+      ],
+      "long_edge": 3840
+    }
+  },
+  "20": {
+    "class_type": "LoadBackgroundRemovalModel",
+    "inputs": {
+      "bg_removal_name": "birefnet.safetensors"
+    }
+  },
+  "21": {
+    "class_type": "RemoveBackground",
+    "inputs": {
+      "bg_removal_model": [
+        "20",
+        0
+      ],
+      "image": [
+        "11",
+        0
+      ]
+    }
+  },
+  "40": {
+    "class_type": "StudioWhiteBackdrop",
+    "inputs": {
+      "reference": [
+        "12",
+        0
+      ],
+      "subject_mask": [
+        "21",
+        0
+      ],
+      "mode": "fast",
+      "white_level": 0.985,
+      "wrinkle_cleanup": 1.0,
+      "shadow_strength": 1.0,
+      "wall_shadow_strength": 0.0,
+      "extend_white": [
+        "73",
+        0
+      ]
+    }
+  },
+  "50": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "40",
+        0
+      ],
+      "filename_prefix": "WHITE_STUDIO/fast/final"
+    }
+  },
+  "51": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "12",
+        0
+      ],
+      "filename_prefix": "WHITE_STUDIO/fast/reference"
+    }
+  },
+  "54": {
+    "class_type": "MaskToImage",
+    "inputs": {
+      "mask": [
+        "40",
+        1
+      ]
+    }
+  },
+  "55": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "54",
+        0
+      ],
+      "filename_prefix": "WHITE_STUDIO/fast/protected_original"
+    }
+  },
+  "56": {
+    "class_type": "MaskToImage",
+    "inputs": {
+      "mask": [
+        "40",
+        2
+      ]
+    }
+  },
+  "57": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "56",
+        0
+      ],
+      "filename_prefix": "WHITE_STUDIO/fast/source_shadow"
+    }
+  },
+  "58": {
+    "class_type": "MaskToImage",
+    "inputs": {
+      "mask": [
+        "40",
+        3
+      ]
+    }
+  },
+  "59": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "58",
+        0
+      ],
+      "filename_prefix": "WHITE_STUDIO/fast/adjustment_mask"
+    }
+  },
+  "12": {
+    "class_type": "StudioPhotoDevelop",
+    "inputs": {
+      "reference": [
+        "11",
+        0
+      ],
+      "subject_mask": [
+        "21",
+        0
+      ],
+      "exposure_ev": 0.0,
+      "temperature": 0.0,
+      "tint": 0.0,
+      "auto_white_balance": true,
+      "auto_exposure": true
+    }
+  },
+  "52": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "11",
+        0
+      ],
+      "filename_prefix": "WHITE_STUDIO/fast/original_before_develop"
+    }
+  },
+  "70": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sam3.1_multiplex_fp16.safetensors"
+    }
+  },
+  "71": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "70",
+        1
+      ],
+      "text": "white photography backdrop fabric"
+    }
+  },
+  "72": {
+    "class_type": "SAM3_Detect",
+    "inputs": {
+      "model": [
+        "70",
+        0
+      ],
+      "image": [
+        "11",
+        0
+      ],
+      "conditioning": [
+        "71",
+        0
+      ],
+      "threshold": 0.3,
+      "refine_iterations": 2,
+      "individual_masks": false
+    }
+  },
+  "73": {
+    "class_type": "StudioCoverageFill",
+    "inputs": {
+      "coverage": [
+        "72",
+        0
+      ],
+      "subject_mask": [
+        "21",
+        0
+      ],
+      "margin": 24,
+      "edge_inset": 12
+    }
+  },
+  "74": {
+    "class_type": "MaskToImage",
+    "inputs": {
+      "mask": [
+        "73",
+        0
+      ]
+    }
+  },
+  "75": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "74",
+        0
+      ],
+      "filename_prefix": "WHITE_STUDIO/fast/proposed_fill_mask"
+    }
+  }
+}

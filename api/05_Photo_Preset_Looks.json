@@ -1,0 +1,242 @@
+{
+  "10": {
+    "class_type": "StudioPortraitLoad",
+    "inputs": {
+      "image": "starter-photo.png",
+      "long_edge": 3840
+    }
+  },
+  "11": {
+    "class_type": "ImageToMask",
+    "inputs": {
+      "image": [
+        "10",
+        0
+      ],
+      "channel": "red"
+    },
+    "_meta": {
+      "title": "Canvas-sized mask (auto adjustments disabled)"
+    }
+  },
+  "20": {
+    "class_type": "StudioPhotoDevelop",
+    "inputs": {
+      "reference": [
+        "12",
+        0
+      ],
+      "subject_mask": [
+        "11",
+        0
+      ],
+      "exposure_ev": 0.14,
+      "temperature": 52,
+      "tint": 10,
+      "auto_white_balance": false,
+      "auto_exposure": false
+    },
+    "_meta": {
+      "title": "Warm Film"
+    }
+  },
+  "21": {
+    "class_type": "AdjustContrast",
+    "inputs": {
+      "images": [
+        "20",
+        0
+      ],
+      "factor": 0.86
+    }
+  },
+  "22": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "21",
+        0
+      ],
+      "filename_prefix": "PHOTO_LOOKS/Warm_Film"
+    },
+    "_meta": {
+      "title": "Warm Film"
+    }
+  },
+  "24": {
+    "class_type": "StudioPhotoDevelop",
+    "inputs": {
+      "reference": [
+        "12",
+        0
+      ],
+      "subject_mask": [
+        "11",
+        0
+      ],
+      "exposure_ev": -0.06,
+      "temperature": -48,
+      "tint": 5,
+      "auto_white_balance": false,
+      "auto_exposure": false
+    },
+    "_meta": {
+      "title": "Cool Editorial"
+    }
+  },
+  "25": {
+    "class_type": "AdjustContrast",
+    "inputs": {
+      "images": [
+        "24",
+        0
+      ],
+      "factor": 1.1
+    }
+  },
+  "26": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "25",
+        0
+      ],
+      "filename_prefix": "PHOTO_LOOKS/Cool_Editorial"
+    },
+    "_meta": {
+      "title": "Cool Editorial"
+    }
+  },
+  "28": {
+    "class_type": "StudioPhotoDevelop",
+    "inputs": {
+      "reference": [
+        "12",
+        0
+      ],
+      "subject_mask": [
+        "11",
+        0
+      ],
+      "exposure_ev": 0.49,
+      "temperature": 6,
+      "tint": 28,
+      "auto_white_balance": false,
+      "auto_exposure": false
+    },
+    "_meta": {
+      "title": "Soft Pastel"
+    }
+  },
+  "29": {
+    "class_type": "AdjustContrast",
+    "inputs": {
+      "images": [
+        "28",
+        0
+      ],
+      "factor": 0.71
+    }
+  },
+  "30": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "29",
+        0
+      ],
+      "filename_prefix": "PHOTO_LOOKS/Soft_Pastel"
+    },
+    "_meta": {
+      "title": "Soft Pastel"
+    }
+  },
+  "32": {
+    "class_type": "StudioPhotoDevelop",
+    "inputs": {
+      "reference": [
+        "12",
+        0
+      ],
+      "subject_mask": [
+        "11",
+        0
+      ],
+      "exposure_ev": -0.44,
+      "temperature": -16,
+      "tint": -30,
+      "auto_white_balance": false,
+      "auto_exposure": false
+    },
+    "_meta": {
+      "title": "Deep Cinematic"
+    }
+  },
+  "33": {
+    "class_type": "AdjustContrast",
+    "inputs": {
+      "images": [
+        "32",
+        0
+      ],
+      "factor": 1.34
+    }
+  },
+  "34": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "33",
+        0
+      ],
+      "filename_prefix": "PHOTO_LOOKS/Deep_Cinematic"
+    },
+    "_meta": {
+      "title": "Deep Cinematic"
+    }
+  },
+  "40": {
+    "class_type": "ImageRGBToYUV",
+    "inputs": {
+      "image": [
+        "12",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Luminance"
+    }
+  },
+  "41": {
+    "class_type": "AdjustContrast",
+    "inputs": {
+      "images": [
+        "40",
+        0
+      ],
+      "factor": 1.34
+    }
+  },
+  "42": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "41",
+        0
+      ],
+      "filename_prefix": "PHOTO_LOOKS/Classic_Monochrome"
+    },
+    "_meta": {
+      "title": "Classic Monochrome"
+    }
+  },
+  "12": {
+    "class_type": "StudioPortraitSubjectBalance",
+    "inputs": {
+      "image": [
+        "10",
+        0
+      ]
+    }
+  }
+}
