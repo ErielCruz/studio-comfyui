@@ -17,8 +17,8 @@ Tested on an NVIDIA L4 (24 GB VRAM), Ubuntu 24.04 and Python 3.12. Use a CUDA-13
 
 ```bash
 # Replace with your licensed workflow-repository URL.
-git clone <YOUR_WORKFLOW_REPO_URL> /workspace/comfy-image-workflows
-cd /workspace/comfy-image-workflows
+git clone <YOUR_WORKFLOW_REPO_URL> /workspace/studio-comfyui
+cd /workspace/studio-comfyui
 # Pick one, repeat the flag to combine, or omit flags to install all four:
 bash scripts/install.sh --workflow=background
 bash scripts/install.sh --workflow=portrait-fast --workflow=portrait-quality
