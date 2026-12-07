@@ -28,7 +28,7 @@ def main():
    assert g['30']['inputs']['mode']==('fast' if 'Fast' in name else 'quality')
    assert g['30']['inputs']['portrait_finish'] is True
   else:
-   manifest=json.loads((root/'comfy-studio.json').read_text())
+   manifest=json.loads((root/'studio.json').read_text())
    presets=next(flow for flow in manifest['workflows'] if flow['id']=='photo-preset-looks')
    saves={key for key,node in g.items() if node['class_type']=='SaveImage'}
    assert len(saves)==5 and saves=={output['node_id'] for output in presets['outputs']}
