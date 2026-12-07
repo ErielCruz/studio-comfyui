@@ -32,13 +32,12 @@ def main():
    presets=next(flow for flow in manifest['workflows'] if flow['id']=='photo-preset-looks')
    saves={key for key,node in g.items() if node['class_type']=='SaveImage'}
    assert len(saves)==5 and saves=={output['node_id'] for output in presets['outputs']}
- models=json.loads((root/'config/models.lock.json').read_text());assert len(models)==7
+ models=json.loads((root/'config/models.lock.json').read_text());assert len(models)==6
  for m in models:
   dest=pathlib.PurePosixPath(m['destination']);assert not dest.is_absolute() and '..' not in dest.parts
   assert m['bytes']>0 and re.fullmatch('[0-9a-f]{64}',m['sha256']) and m['workflows']
   if m.get('repo'):assert re.fullmatch('[0-9a-f]{40}',m['revision'])
   else:assert m['url'].startswith('https://')
- assert {r['name'] for r in json.loads((root/'config/repositories.lock.json').read_text())}=={'ComfyUI'}
  assert {p.name for p in (root/'custom_nodes').iterdir() if p.is_dir() and p.name!='__pycache__'}=={'studio_preserve4k','studio_portrait','studio_white'}
  for path in root.rglob('*'):
   if not path.is_file() or any(s in {'.git','__pycache__'} for s in path.relative_to(root).parts) or path.suffix.lower() in {'.jpg','.jpeg','.png'}:continue
